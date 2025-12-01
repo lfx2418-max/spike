@@ -1,0 +1,36 @@
+def trans_encrypt(text, key):
+    cols = len(key)
+    order = sorted(range(cols), key=lambda i: key[i])
+    table = [''] * cols
+    for i, c in enumerate(text):
+        table[i % cols] += c
+    encrypted = ""
+    for i in order:
+        encrypted += table[i]
+    return encrypted
+
+def trans_decrypt(cipher, key):
+    cols = len(key)
+    order = sorted(range(cols), key=lambda i: key[i])
+    col_len = len(cipher) // cols
+    parts = {}
+    idx = 0
+    for i in order:
+        parts[i] = cipher[idx:idx + col_len]
+        idx += col_len
+    plaintext = ""
+    for r in range(col_len):
+        for c in range(cols):
+            plaintext += parts[c][r]
+    return plaintext
+
+plaintext = "hello world"
+key = "3142"
+
+encrypted = trans_encrypt(plaintext, key)
+decrypted = trans_decrypt(encrypted, key)
+
+print("Plaintext :", plaintext)
+print("Key       :", key)
+print("Encrypted :", encrypted)
+print("Decrypted :", decrypted)

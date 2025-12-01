@@ -1,0 +1,29 @@
+import hashlib
+
+def md5_hash(text):
+    return hashlib.md5(text.encode()).hexdigest()
+
+def sha256_hash(text):
+    return hashlib.sha256(text.encode()).hexdigest()
+
+plaintext1 = "hello world"
+plaintext2 = "hello world!"
+
+md5_1 = md5_hash(plaintext1)
+sha256_1 = sha256_hash(plaintext1)
+
+md5_2 = md5_hash(plaintext2)
+sha256_2 = sha256_hash(plaintext2)
+
+print("===== MD5 & SHA-256 Hashing =====")
+
+print("\nInput 1:", plaintext1)
+print("MD5     :", md5_1)
+print("SHA-256 :", sha256_1)
+
+print("\nInput 2:", plaintext2)
+print("MD5     :", md5_2)
+print("SHA-256 :", sha256_2)
+
+print("\nMD5 Length:", len(md5_1))
+print("SHA-256 Length:", len(sha256_1))

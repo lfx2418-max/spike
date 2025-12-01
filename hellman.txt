@@ -1,0 +1,23 @@
+import random
+
+p = 23
+g = 5
+
+a = random.randint(1, p-1)
+b = random.randint(1, p-1)
+
+A = pow(g, a, p)
+B = pow(g, b, p)
+
+secret_key_alice = pow(B, a, p)
+secret_key_bob = pow(A, b, p)
+
+print("p =", p)
+print("g =", g)
+print("Alice private key (a):", a)
+print("Bob private key (b):", b)
+print("Alice public key (A):", A)
+print("Bob public key (B):", B)
+print("Shared key (Alice):", secret_key_alice)
+print("Shared key (Bob):", secret_key_bob)
+print("Keys Match?:", secret_key_alice == secret_key_bob)

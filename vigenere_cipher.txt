@@ -1,0 +1,38 @@
+def vigenere_encrypt(text, key):
+    result = ""
+    key = key.lower()
+    ki = 0
+    for c in text:
+        if c.isalpha():
+            p = ord(c.lower()) - 97
+            k = ord(key[ki % len(key)]) - 97
+            result += chr((p + k) % 26 + 97)
+            ki += 1
+        else:
+            result += c
+    return result
+
+def vigenere_decrypt(text, key):
+    result = ""
+    key = key.lower()
+    ki = 0
+    for c in text:
+        if c.isalpha():
+            p = ord(c.lower()) - 97
+            k = ord(key[ki % len(key)]) - 97
+            result += chr((p - k) % 26 + 97)
+            ki += 1
+        else:
+            result += c
+    return result
+
+plaintext = "hello world"
+key = "lemon"
+
+encrypted = vigenere_encrypt(plaintext, key)
+decrypted = vigenere_decrypt(encrypted, key)
+
+print("Plaintext :", plaintext)
+print("Key       :", key)
+print("Encrypted :", encrypted)
+print("Decrypted :", decrypted)

@@ -1,0 +1,23 @@
+def caesar_encrypt(text, key):
+    result = ""
+    for c in text:
+        if c.isalpha():
+            shifted = (ord(c.lower()) - 97 + key) % 26
+            result += chr(shifted + 97)
+        else:
+            result += c
+    return result
+
+def caesar_decrypt(text, key):
+    return caesar_encrypt(text, -key)
+
+plaintext = "I am a billionaire"
+key = 3
+
+encrypted = caesar_encrypt(plaintext, key)
+decrypted = caesar_decrypt(encrypted, key)
+
+print("Plaintext :", plaintext)
+print("Key       :", key)
+print("Encrypted :", encrypted)
+print("Decrypted :", decrypted)

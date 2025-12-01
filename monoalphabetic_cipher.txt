@@ -1,0 +1,28 @@
+import string
+
+def mono_encrypt(text, key):
+    alpha = string.ascii_lowercase
+    mapping = {a: b.lower() for a, b in zip(alpha, key)}
+    result = ""
+    for c in text.lower():
+        result += mapping.get(c, c)
+    return result
+
+def mono_decrypt(text, key):
+    alpha = string.ascii_lowercase
+    reverse_map = {b.lower(): a for a, b in zip(alpha, key)}
+    result = ""
+    for c in text.lower():
+        result += reverse_map.get(c, c)
+    return result
+
+plaintext = "hello world"
+key = "QWERTYUIOPASDFGHJKLZXCVBNM"
+
+encrypted = mono_encrypt(plaintext, key)
+decrypted = mono_decrypt(encrypted, key)
+
+print("Plaintext :", plaintext)
+print("Key       :", key)
+print("Encrypted :", encrypted)
+print("Decrypted :", decrypted)

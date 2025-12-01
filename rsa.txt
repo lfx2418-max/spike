@@ -1,0 +1,27 @@
+from Crypto.PublicKey import RSA
+from Crypto.Cipher import PKCS1_OAEP
+
+key = RSA.generate(2048)
+private_key = key.export_key()
+public_key = key.publickey().export_key()
+
+rsa_private = RSA.import_key(private_key)
+rsa_public = RSA.import_key(public_key)
+
+encryptor = PKCS1_OAEP.new(rsa_public)
+decryptor = PKCS1_OAEP.new(rsa_private)
+
+plaintext = "hello world"
+ciphertext = encryptor.encrypt(plaintext.encode())
+decrypted = decryptor.decrypt(ciphertext).decode()
+
+print("===== RSA KEY GENERATION =====")
+print("Private Key:\n", private_key.decode())
+print("Public Key:\n", public_key.decode())
+
+print("\n===== RSA ENCRYPTION =====")
+print("Plaintext :", plaintext)
+print("Ciphertext:", ciphertext)
+
+print("\n===== RSA DECRYPTION =====")
+print("Decrypted :", decrypted)

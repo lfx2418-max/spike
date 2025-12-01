@@ -1,0 +1,8 @@
+openssl genrsa -out private.key 2048
+openssl rsa -in private.key -pubout -out public.key
+openssl req -new -x509 -key private.key -out certificate.crt -days 365
+openssl req -new -x509 -key private.key -out certificate.crt -days 365
+echo "hello world" > message.txt
+openssl rsautl -encrypt -inkey public.key -pubin -in message.txt -out encrypted.bin
+openssl rsautl -decrypt -inkey private.key -in encrypted.bin -out decrypted.txt
+cat decrypted.txt

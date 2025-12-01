@@ -1,0 +1,39 @@
+from Crypto.Cipher import DES, AES
+from Crypto.Util.Padding import pad, unpad
+from Crypto.Random import get_random_bytes
+
+def des_encrypt(plaintext, key):
+    cipher = DES.new(key, DES.MODE_ECB)
+    return cipher.encrypt(pad(plaintext.encode(), DES.block_size))
+
+def des_decrypt(ciphertext, key):
+    cipher = DES.new(key, DES.MODE_ECB)
+    return unpad(cipher.decrypt(ciphertext), DES.block_size).decode()
+
+def aes_encrypt(plaintext, key):
+    cipher = AES.new(key, AES.MODE_ECB)
+    return cipher.encrypt(pad(plaintext.encode(), AES.block_size))
+
+def aes_decrypt(ciphertext, key):
+    cipher = AES.new(key, AES.MODE_ECB)
+    return unpad(cipher.decrypt(ciphertext), AES.block_size).decode()
+
+plaintext = "hello world"
+
+des_key = b"12345678"
+aes_key = get_random_bytes(16)
+
+des_ct = des_encrypt(plaintext, des_key)
+aes_ct = aes_encrypt(plaintext, aes_key)
+
+print("===== DES =====")
+print("Plaintext :", plaintext)
+print("Key       :", des_key)
+print("Encrypted :", des_ct)
+print("Decrypted :", des_decrypt(des_ct, des_key))
+
+print("\n===== AES =====")
+print("Plaintext :", plaintext)
+print("Key       :", aes_key)
+print("Encrypted :", aes_ct)
+print("Decrypted :", aes_decrypt(aes_ct, aes_key))
